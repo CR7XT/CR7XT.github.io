@@ -43,6 +43,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px}
 @media(max-width:600px){.bar{grid-template-columns:1fr 44px}.bar>span:first-child{grid-column:1/-1}details p{margin-left:0}}
 .shell{max-width:1120px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:64px}
 aside{position:sticky;top:0;height:100vh;overflow:auto;padding:64px 0 32px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.photo{display:block;width:140px;height:140px;border-radius:12px;flex:none}
 aside h1{margin:0;font-size:2.4rem}.role{margin:0;font-weight:600}.pitch{margin:0;color:var(--muted)}
 aside nav{position:static;border:0;display:flex;flex-direction:column;gap:6px;margin:18px 0}
 aside nav a{color:var(--muted);text-decoration:none;font:500 .8rem var(--mono);text-transform:uppercase;letter-spacing:.08em}
@@ -59,6 +60,7 @@ main section:first-child{border-top:0;padding-top:64px}
 <body>
 <div class="shell">
 <aside>
+  <img class="photo" src="photo.jpg" alt="Pruthviraj Chaudhari" width="140" height="140">
   <h1>Pruthviraj Chaudhari</h1>
   <p class="role">AI/ML Developer · Python</p>
   <p class="pitch">I build neural networks that read brain signals.</p>
