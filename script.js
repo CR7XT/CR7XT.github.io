@@ -15,25 +15,28 @@
   const strip = $('.strip');
   if (!still) for (let k = 0; k < 2; k++) { const u = $('ul', strip).cloneNode(true); u.setAttribute('aria-hidden', 'true'); strip.append(u); }
 
-  // portrait and waves lean gently toward the mouse
-  const ptr = { x: -1, y: -1 }, hero = $('.hero');
+  // run the looping strips only while they can be seen
+  const watch = (el) => new IntersectionObserver(([e]) => el.classList.toggle('off', !e.isIntersecting)).observe(el);
+
+  // portrait leans gently toward the mouse, at most once per frame
+  const hero = $('.hero'), face = $('.portrait img');
   if (!still && matchMedia('(hover: hover)').matches) {
+    let mx = 0, my = 0, queued = false;
     hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top;
-      if (paused) return;
-      hero.style.setProperty('--px', (ptr.x / r.width - .5) * -22 + 'px'); hero.style.setProperty('--py', (ptr.y / r.height - .5) * -12 + 'px');
-    });
-    hero.addEventListener('pointerleave', () => { ptr.x = ptr.y = -1; });
+      mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+      if (queued || paused) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; face.style.transform = `translate3d(${(mx * -22).toFixed(1)}px,${(my * -12).toFixed(1)}px,0)`; });
+    }, { passive: true });
   }
 
-  // words light up as you reach them
+  // words light up one by one when you reach them
   const big = $('.copy .big');
-  if (!still) big.replaceChildren(...big.textContent.split(' ').flatMap((w) => { const s = document.createElement('span'); s.className = 'tw'; s.textContent = w; return [s, ' ']; }));
-  const words = $$('.tw', big);
-  const light = () => {
-    const k = (innerHeight * .92 - big.getBoundingClientRect().top) / (innerHeight * .42);
-    words.forEach((w, i) => w.classList.toggle('lit', i / words.length < k));
-  };
+  if (!still) {
+    big.replaceChildren(...big.textContent.split(' ').flatMap((w, i) => { const s = document.createElement('span'); s.className = 'tw'; s.style.setProperty('--i', i); s.textContent = w; return [s, ' ']; }));
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); $$('.tw', big).forEach((w) => w.classList.add('lit')); } }, { rootMargin: '0px 0px -20% 0px' });
+    io.observe(big);
+  }
 
   // menu
   const menu = $('#menu'), burger = $('#burger');
@@ -50,8 +53,10 @@
 
   // scroll progress
   const bar = $('.progress');
-  const onScroll = () => { bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`; light(); };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  let room = 1, ticking = false;
+  const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; bar.style.transform = `scaleX(${scrollY / room})`; }); };
+  new ResizeObserver(() => { room = Math.max(1, document.documentElement.scrollHeight - innerHeight); onScroll(); }).observe(document.body);
+  addEventListener('scroll', onScroll, { passive: true });
 
   // tabs, with arrow keys
   $$('[data-tabs]').forEach((g) => {
@@ -99,26 +104,38 @@
   ];
   const mount = (cv, draw) => {
     const c = cv.getContext('2d'); let w, h, seen = false, id = 0, clock = 0, prevT = 0;
-    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * d; cv.height = h * d; c.setTransform(d, 0, 0, d, 0, 0); draw(c, w, h, clock); };
-        const loop = (t) => { clock += Math.min(50, t - prevT); prevT = t; draw(c, w, h, clock); id = seen && !paused ? requestAnimationFrame(loop) : 0; };
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * d; cv.height = h * d; c.setTransform(d, 0, 0, d, 0, 0); draw(c, w, h, clock); };
+        const loop = (t) => { if (t - prevT > 30) { clock += Math.min(60, t - prevT); prevT = t; draw(c, w, h, clock); } id = seen && !paused ? requestAnimationFrame(loop) : 0; };
     const start = () => { if (seen && !paused && !id) { prevT = performance.now(); id = requestAnimationFrame(loop); } };
     wake.push(start);
     new ResizeObserver(size).observe(cv); size();
     if (!still) new IntersectionObserver(([e]) => { seen = e.isIntersecting; start(); }).observe(cv);
     return () => draw(c, w, h, clock);
   };
-  mount($('#heroTrace'), (c, w, h, t) => {
-    c.clearRect(0, 0, w, h); c.lineWidth = 1.2;
-    for (let k = 0; k < 5; k++) {
-      c.beginPath(); c.strokeStyle = `rgba(95,211,168,${.1 + .05 * (k === 2)})`;
-      for (let x = 0; x <= w; x += 3) { const y = h * (.2 + k * .16) + wave[k](x / 150 + t / 4200 + k * 3) * (46 + (ptr.x < 0 ? 0 : 80 * Math.exp(-Math.pow((x - ptr.x) / 130, 2) - Math.pow((h * (.2 + k * .16) - ptr.y) / 150, 2)))); x ? c.lineTo(x, y) : c.moveTo(x, y); }
-      c.stroke();
-    }
-  });
+  // waves behind the name: each is drawn once, then CSS slides it along (no work per frame)
+  const tile = [
+    (a) => .16 * Math.sin(a * 53) + .12 * Math.sin(a * 80 + 1) + .07 * Math.sin(a * 141),
+    (a) => .24 * Math.sin(a * 29) + .1 * Math.sin(a * 49 + 2),
+    (a) => .2 * Math.sin(a * 22) + .55 * Math.exp(-Math.pow((((a * 4 / 6.28319) % 1) - .5) * 6.7, 2)) * Math.sin(a * 88),
+    (a) => .78 * Math.sin(a * 8) + .16 * Math.sin(a * 16 + 1),
+    (a) => .2 * Math.sin(a * 34) + .13 * Math.sin(a * 56 + 1) * Math.sin(a * 4)
+  ];
+  const back = $('#heroTrace');
+  const layWaves = () => back.replaceChildren(...tile.map((f, k) => {
+    const cv = document.createElement('canvas'), c = cv.getContext('2d'), W = (Math.ceil(innerWidth / 1600) + 1) * 1600;
+    cv.width = W; cv.height = 110; cv.style.cssText = `top:calc(${20 + k * 16}% - 55px);animation-duration:${[75, 95, 85, 110, 80][k]}s`;
+    c.lineWidth = 1.2; c.strokeStyle = `rgba(95,211,168,${k === 2 ? .17 : .12})`; c.beginPath();
+    for (let x = 0; x <= W; x += 2) { const y = 55 + f((x % 1600) / 1600 * 2 * Math.PI) * 50; x ? c.lineTo(x, y) : c.moveTo(x, y); }
+    c.stroke(); return cv;
+  }));
+  layWaves(); watch(back); watch(strip);
+  let wide = innerWidth;
+  addEventListener('resize', () => { if (Math.ceil(innerWidth / 1600) > Math.ceil(wide / 1600)) { wide = innerWidth; layWaves(); } });
+
   // one wave, drawn across a canvas
   const trace = (c, w, h, y0, amp, f, color, width) => {
     c.beginPath(); c.lineWidth = width; c.strokeStyle = color; c.lineJoin = 'round';
-    for (let x = 0; x <= w; x += 1.5) { const y = y0 + f(x / 130) * amp; x ? c.lineTo(x, y) : c.moveTo(x, y); }
+    for (let x = 0; x <= w; x += 2.5) { const y = y0 + f(x / 130) * amp; x ? c.lineTo(x, y) : c.moveTo(x, y); }
     c.stroke();
   };
 
