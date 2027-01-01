@@ -2,6 +2,39 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  let paused = false; const wake = [];
+
+  // hero name, one letter at a time (the h1 keeps its full name for screen readers)
+  let li = 0;
+  $$('h1 > *').forEach((w) => {
+    w.setAttribute('aria-hidden', 'true');
+    w.replaceChildren(...[...w.textContent].map((ch) => { const b = document.createElement('b'); b.textContent = ch; b.style.setProperty('--i', li++); return b; }));
+  });
+
+  // skills strip: repeat the list so it loops without a gap
+  const strip = $('.strip');
+  if (!still) for (let k = 0; k < 2; k++) { const u = $('ul', strip).cloneNode(true); u.setAttribute('aria-hidden', 'true'); strip.append(u); }
+
+  // portrait and waves lean gently toward the mouse
+  const ptr = { x: -1, y: -1 }, hero = $('.hero');
+  if (!still && matchMedia('(hover: hover)').matches) {
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top;
+      if (paused) return;
+      hero.style.setProperty('--px', (ptr.x / r.width - .5) * -22 + 'px'); hero.style.setProperty('--py', (ptr.y / r.height - .5) * -12 + 'px');
+    });
+    hero.addEventListener('pointerleave', () => { ptr.x = ptr.y = -1; });
+  }
+
+  // words light up as you reach them
+  const big = $('.copy .big');
+  if (!still) big.replaceChildren(...big.textContent.split(' ').flatMap((w) => { const s = document.createElement('span'); s.className = 'tw'; s.textContent = w; return [s, ' ']; }));
+  const words = $$('.tw', big);
+  const light = () => {
+    const k = (innerHeight * .92 - big.getBoundingClientRect().top) / (innerHeight * .42);
+    words.forEach((w, i) => w.classList.toggle('lit', i / words.length < k));
+  };
+
   // menu
   const menu = $('#menu'), burger = $('#burger');
   const setMenu = (open) => {
@@ -17,7 +50,7 @@
 
   // scroll progress
   const bar = $('.progress');
-  const onScroll = () => { bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`; };
+  const onScroll = () => { bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`; light(); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // tabs, with arrow keys
@@ -53,7 +86,7 @@
       io.unobserve(e.target); e.target.classList.add('in');
       const n = $('[data-n]', e.target); if (n) count(n);
     }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.numbers > div, h2, .copy, .tabs, .screen, .case-text, .three > div, .filters, .list, .path li, .mail').forEach((el) => { el.classList.add('rv'); io.observe(el); });
+    $$('.numbers > div, h2, .copy, .tabs, .screen, .case-text, .steps li, .game, .three > div, .reasons, .filters, .list, .path li, .mail').forEach((el) => { el.classList.add('rv'); io.observe(el); });
   }
 
   // brain-wave drawings: made-up signals shaped like each sleep stage
@@ -65,35 +98,78 @@
     (t) => .2 * Math.sin(t * 20) + .13 * Math.sin(t * 33 + 1) * Math.sin(t * 2.2)
   ];
   const mount = (cv, draw) => {
-    const c = cv.getContext('2d'); let w, h, seen = false, id = 0;
-    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * d; cv.height = h * d; c.setTransform(d, 0, 0, d, 0, 0); draw(c, w, h, still ? 6500 : performance.now()); };
-    const loop = (t) => { draw(c, w, h, t); id = seen ? requestAnimationFrame(loop) : 0; };
+    const c = cv.getContext('2d'); let w, h, seen = false, id = 0, clock = 0, prevT = 0;
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * d; cv.height = h * d; c.setTransform(d, 0, 0, d, 0, 0); draw(c, w, h, clock); };
+        const loop = (t) => { clock += Math.min(50, t - prevT); prevT = t; draw(c, w, h, clock); id = seen && !paused ? requestAnimationFrame(loop) : 0; };
+    const start = () => { if (seen && !paused && !id) { prevT = performance.now(); id = requestAnimationFrame(loop); } };
+    wake.push(start);
     new ResizeObserver(size).observe(cv); size();
-    if (!still) new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !id) id = requestAnimationFrame(loop); }).observe(cv);
+    if (!still) new IntersectionObserver(([e]) => { seen = e.isIntersecting; start(); }).observe(cv);
+    return () => draw(c, w, h, clock);
   };
   mount($('#heroTrace'), (c, w, h, t) => {
     c.clearRect(0, 0, w, h); c.lineWidth = 1.2;
     for (let k = 0; k < 5; k++) {
       c.beginPath(); c.strokeStyle = `rgba(95,211,168,${.1 + .05 * (k === 2)})`;
-      for (let x = 0; x <= w; x += 3) { const y = h * (.2 + k * .16) + wave[k](x / 150 + t / 4200 + k * 3) * 46; x ? c.lineTo(x, y) : c.moveTo(x, y); }
+      for (let x = 0; x <= w; x += 3) { const y = h * (.2 + k * .16) + wave[k](x / 150 + t / 4200 + k * 3) * (46 + (ptr.x < 0 ? 0 : 80 * Math.exp(-Math.pow((x - ptr.x) / 130, 2) - Math.pow((h * (.2 + k * .16) - ptr.y) / 150, 2)))); x ? c.lineTo(x, y) : c.moveTo(x, y); }
       c.stroke();
     }
   });
-  const stages = $$('#stages li'), HOLD = 3200; let last = -1;
-  mount($('#eeg'), (c, w, h, t) => {
-    const p = t / HOLD, s = Math.floor(p) % 5, k = Math.min(1, (p % 1) * 5), prev = (s + 4) % 5;
-    if (s !== last) { stages.forEach((l, i) => l.classList.toggle('on', i === s)); last = s; }
+  // one wave, drawn across a canvas
+  const trace = (c, w, h, y0, amp, f, color, width) => {
+    c.beginPath(); c.lineWidth = width; c.strokeStyle = color; c.lineJoin = 'round';
+    for (let x = 0; x <= w; x += 1.5) { const y = y0 + f(x / 130) * amp; x ? c.lineTo(x, y) : c.moveTo(x, y); }
+    c.stroke();
+  };
+
+  // SomniX picture: plays through the stages until you pick one
+  const NAMES = ['Wake', 'N1', 'N2', 'N3', 'REM'];
+  const SAY = ['Awake. Small, quick, busy waves.', 'Just drifting off. The waves begin to slow down.', 'Light sleep. Short bursts called spindles show up.', 'Deep sleep. Big, slow waves.', 'The stage most linked to vivid dreams. The waves look a lot like being awake.'];
+  const btns = $$('#stages button'), HOLD = 3600; let cur = 0, from = 0, since = 0, picked = false, now = 0;
+  const show = (i) => {
+    from = cur; cur = i; since = now;
+    btns.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); $('#stageSay').textContent = SAY[i];
+  };
+  const redrawEeg = mount($('#eeg'), (c, w, h, t) => {
+    now = t; if (!picked && t - since > HOLD) show((cur + 1) % 5);
+    const k = still || paused ? 1 : Math.min(1, (t - since) / 600);
     c.clearRect(0, 0, w, h);
-    for (let ch = 0; ch < 3; ch++) {
-      const y0 = h * (.22 + ch * .28);
-      c.beginPath(); c.lineWidth = ch === 1 ? 2 : 1.3; c.strokeStyle = ch === 1 ? '#5fd3a8' : 'rgba(226,240,231,.4)';
-      for (let x = 0; x <= w; x += 1.5) {
-        const u = x / 130 + t / 1500 + ch * 5, y = y0 + (wave[prev](u) * (1 - k) + wave[s](u) * k) * h * .15 * (1 - ch * .08);
-        x ? c.lineTo(x, y) : c.moveTo(x, y);
-      }
-      c.stroke();
-    }
+    for (let ch = 0; ch < 3; ch++) trace(c, w, h, h * (.22 + ch * .28), h * .15 * (1 - ch * .08), (x) => { const u = x + t / 1500 + ch * 5; return wave[from](u) * (1 - k) + wave[cur](u) * k; }, ch === 1 ? '#5fd3a8' : 'rgba(226,240,231,.4)', ch === 1 ? 2 : 1.3);
   });
+  btns.forEach((b, i) => b.onclick = () => { picked = true; show(i); redrawEeg(); });
+
+  // guess the wave
+  const WHY = ['Awake waves are small and quick, with no clear slow rhythm.', 'N1 is the moment you drift off: slower than awake, but still small.', 'The short burst is a sleep spindle, a typical sign of N2.', 'Big, slow waves mean deep sleep.', 'REM looks close to being awake. Sleep labs also check eye movements and muscle tone to tell them apart.'];
+  const box = $('#choices'), verdict = $('#verdict'), next = $('#nextWave'), score = $('#score');
+  let q = 3, done = 0, good = 0, redrawQuiz = () => {};
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const r = Math.floor(Math.random() * (i + 1)); [a[i], a[r]] = [a[r], a[i]]; } return a; };
+  const ask = (first) => {
+    if (!first) { const p = q; while (q === p) q = Math.floor(Math.random() * 5); }
+    const others = shuffle([0, 1, 2, 3, 4].filter((i) => i !== q)).slice(0, 2);
+    verdict.textContent = ''; next.hidden = true;
+    box.replaceChildren(...shuffle([q, ...others]).map((i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = ['Awake', 'N1, drifting off', 'N2, light sleep', 'N3, deep sleep', 'REM, dreaming'][i];
+      b.onclick = () => {
+        done++; if (i === q) good++;
+        [...box.children].forEach((x) => { x.disabled = true; if (+x.dataset.i === q) x.classList.add('right'); });
+        if (i !== q) b.classList.add('wrong');
+        verdict.textContent = (i === q ? 'Yes! ' : `Not quite, it's ${q ? NAMES[q] : 'awake'}. `) + WHY[q];
+        score.textContent = `${good} of ${done} right`; next.hidden = false; next.focus({ preventScroll: true });
+      };
+      b.dataset.i = i; return b;
+    }));
+    redrawQuiz();
+  };
+  redrawQuiz = mount($('#quiz'), (c, w, h, t) => { c.clearRect(0, 0, w, h); trace(c, w, h, h / 2, h * .3, (x) => wave[q](x + t / 1500), '#5fd3a8', 2.2); });
+  next.onclick = () => { ask(); box.firstChild.focus({ preventScroll: true }); };
+  ask(true);
+
+  // pause button for everything that moves
+  $('#motion').onclick = (e) => {
+    paused = !paused; document.documentElement.classList.toggle('paused', paused);
+    e.target.setAttribute('aria-pressed', paused); e.target.textContent = paused ? 'Play animations' : 'Pause animations';
+    if (!paused) wake.forEach((f) => f());
+  };
 
   // LLM results (data in results.js)
   const list = $('#list'), cat = $('#cat'); let f = 'all';

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -24,17 +24,19 @@
 <header class="bar">
   <a class="brand" href="#top">Pruthviraj <i>Chaudhari</i></a>
   <div class="bar-right">
-    <a class="bar-cta" href="mailto:pruthviraj8811@gmail.com">Email me</a>
+    <a class="bar-cta" href="Pruthviraj-Chaudhari-Resume.pdf" target="_blank" rel="noopener">Resume</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><b aria-hidden="true"></b></button>
   </div>
 </header>
 <nav class="menu" id="menu" aria-label="Main">
   <a href="#about">About</a>
   <a href="#work">SomniX AI</a>
+  <a href="#game">Guess the wave</a>
   <a href="#harness">Chatbot QA Harness</a>
   <a href="#results">Test results</a>
   <a href="#journey">Journey</a>
   <a href="#contact">Contact</a>
+  <a href="Pruthviraj-Chaudhari-Resume.pdf" target="_blank" rel="noopener">Resume</a>
 </nav>
 
 <main>
@@ -42,29 +44,33 @@
   <canvas class="hero-trace" id="heroTrace" aria-hidden="true"></canvas>
   <div class="hero-in">
     <div class="hero-text">
-      <p class="label"><span class="dot"></span>AI/ML developer, Gandhinagar, India</p>
-      <h1><span>Pruthviraj</span> <i>Chaudhari</i></h1>
-      <p class="lead">I build neural networks that read brain signals. Founder of SomniX AI.</p>
-      <div class="actions"><a class="pill" href="#work">See SomniX AI</a><a class="line" href="#contact">Work with me</a></div>
+      <p class="hello"><span class="wave-hand" aria-hidden="true">👋</span> Hi, I'm</p>
+      <h1 aria-label="Pruthviraj Chaudhari"><span>Pruthviraj</span> <i>Chaudhari</i></h1>
+      <p class="lead">I'm an AI developer from Gandhinagar, India. I'm teaching computers to understand sleep by reading brain waves.</p>
+      <div class="actions"><a class="pill" href="#work">See what I'm building</a><a class="line" href="Pruthviraj-Chaudhari-Resume.pdf" download>Download resume</a><a class="line" href="#contact">Say hello</a></div>
     </div>
     <div class="portrait"><img src="portrait.webp" width="1100" height="1030" alt="Pruthviraj Chaudhari" fetchpriority="high"></div>
   </div>
 </section>
 
+<div class="strip" role="group" aria-label="Tools I use">
+  <ul><li>Python</li><li>PyTorch</li><li>MNE</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>Hugging Face</li><li>Gradio</li><li>Plotly</li><li>Google Colab</li><li>Jupyter</li><li>Git</li></ul>
+</div>
+
 <section class="numbers" aria-label="SomniX AI in numbers">
-  <div><b data-n="113">113</b><span>public sleep recordings in the SomniX data pipeline</span></div>
-  <div><b data-n="77.2" data-s="%">77.2%</b><span>accuracy in the latest rerun, kappa 0.64. Self-reported, baseline about 57%</span></div>
-  <div><b data-n="46">46</b><span>test cases in my chatbot QA harness</span></div>
+  <div><b data-n="113">113</b><span>public sleep recordings my project works with</span></div>
+  <div><b data-n="77.2" data-s="%">77.2%</b><span>accuracy in my latest run. Always guessing the most common stage gets about 57%. My own result, kappa 0.64</span></div>
+  <div><b data-n="46">46</b><span>questions I ask a chatbot before I trust it</span></div>
 </section>
 
 <section class="band" id="about">
   <div class="wrap">
     <div class="split">
-      <h2>A brain writes in waves. <i>I teach models to read them.</i></h2>
+      <h2>Your brain writes in waves. <i>I teach computers to read them.</i></h2>
       <div class="copy">
-        <p class="big">AI/ML developer working in Python and PyTorch.</p>
-        <p>My main project is SomniX AI, an experimental platform that classifies sleep stages from EEG. I also test language models: what they get wrong, what they leak, and which fixes really work.</p>
-        <p>Open to AI/ML and Python developer roles, remote or in Gujarat.</p>
+        <p class="big">I like hard, messy signals, and I like finding out where AI gets things wrong.</p>
+        <p>Most of my time goes into SomniX AI, my project that works out which stage of sleep a person is in from their brain waves. I also test chatbots: what they get wrong, what they leak, and which fixes really work.</p>
+        <p>I'm open to AI/ML and Python developer roles, remote or in Gujarat.</p>
       </div>
     </div>
 
@@ -75,18 +81,18 @@
         <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1" type="button">Test LLMs</button>
       </div>
       <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
-        <h3>Networks that fit <i>the signal.</i></h3>
-        <p>A dilated temporal CNN with cross-channel attention on raw waveforms, fused with engineered features. Designed, trained and evaluated in PyTorch.</p>
+        <h3>Build a model <i>that learns.</i></h3>
+        <p>I design neural networks, train them and check them honestly. SomniX uses a temporal CNN with attention, which looks at the shape of a wave over time and across sensors.</p>
         <ul class="chips"><li>PyTorch</li><li>Neural networks</li><li>Temporal CNN</li><li>Attention</li><li>Model training</li><li>LLM training</li></ul>
       </div>
       <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
-        <h3>Raw recordings into <i>clean features.</i></h3>
-        <p>Dataset adapters, preprocessing and feature extraction for EEG, with no subject in both the training and the test data.</p>
+        <h3>Turn messy data <i>into something useful.</i></h3>
+        <p>Brain recordings are noisy. I clean them, pull out the useful parts, and make sure the model is never tested on a person it has already seen.</p>
         <ul class="chips"><li>Python</li><li>MNE</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>Plotly</li></ul>
       </div>
       <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
         <h3>Find what breaks <i>before users do.</i></h3>
-        <p>Test cases, prompt-injection attacks and hand-checked failures, then a fix and a rerun to see if it held.</p>
+        <p>I ask a chatbot tricky questions, try to fool it, check the failures by hand, then fix the prompt and test again.</p>
         <ul class="chips"><li>Hugging Face Transformers</li><li>Response evaluation</li><li>Prompt injection checks</li><li>Google Colab</li></ul>
       </div>
     </div>
@@ -100,21 +106,40 @@
     <article class="case">
       <figure class="screen">
         <canvas id="eeg" role="img" aria-label="Illustration of how brain waves change across the five sleep stages"></canvas>
-        <ol class="stages" id="stages"><li>Wake</li><li>N1</li><li>N2</li><li>N3</li><li>REM</li></ol>
-        <figcaption>Illustration of the five stages, not a real recording</figcaption>
+        <div class="stages" id="stages" role="group" aria-label="Pick a sleep stage"><button type="button" aria-pressed="true">Wake</button><button type="button" aria-pressed="false">N1</button><button type="button" aria-pressed="false">N2</button><button type="button" aria-pressed="false">N3</button><button type="button" aria-pressed="false">REM</button></div>
+        <p class="stage-say" id="stageSay">Awake. Small, quick, busy waves.</p>
+        <figcaption>Tap a stage. This is a drawing, not a real recording.</figcaption>
       </figure>
       <div class="case-text">
         <p class="label">Founder, 2025 to now</p>
         <h3>SomniX AI</h3>
-        <p>A research platform that labels each 30 seconds of sleep as Wake, N1, N2, N3 or REM from EEG brain signals. Built with MNE, PyTorch, Gradio and Plotly.</p>
-        <p class="note">Research use only, not clinically validated. Developed with AI coding assistants.</p>
+        <p>Sleep recordings are often scored by hand, 30 seconds at a time. That is slow. SomniX looks at the same brain waves and suggests the sleep stage by itself.</p>
+        <p class="note">It's a research project, not a medical tool, and it isn't clinically validated. I build it with help from AI coding assistants.</p>
       </div>
     </article>
 
+    <ol class="steps" aria-label="How SomniX works">
+      <li><svg viewBox="0 0 120 60" aria-hidden="true"><path pathLength="1" d="M4 32l8-9 6 16 7-25 8 32 7-20 6 10 8-18 7 28 8-22 7 14 8-20 7 24 8-14 8 6"/></svg><h4>Listen</h4><p>Start with a night of brain waves from a public sleep dataset.</p></li>
+      <li><svg viewBox="0 0 120 60" aria-hidden="true"><path pathLength="1" d="M4 30c9-24 18-24 28 0s19 24 28 0 19-24 28 0 19 24 28 0"/></svg><h4>Clean</h4><p>Remove the noise and cut the night into 30-second pieces.</p></li>
+      <li><svg viewBox="0 0 120 60" aria-hidden="true"><path pathLength="1" d="M14 12L60 20M14 12L60 44M14 32L60 20M14 32L60 44M14 52L60 20M14 52L60 44M60 20L106 32M60 44L106 32"/><g><circle cx="14" cy="12" r="5"/><circle cx="14" cy="32" r="5"/><circle cx="14" cy="52" r="5"/><circle cx="60" cy="20" r="5"/><circle cx="60" cy="44" r="5"/><circle cx="106" cy="32" r="5"/></g></svg><h4>Learn</h4><p>A neural network finds the patterns that belong to each stage.</p></li>
+      <li><svg viewBox="0 0 120 60" aria-hidden="true"><path pathLength="1" d="M4 10h16v16h14v14h20v12h20V26h14v14h12V18h16"/></svg><h4>Label</h4><p>Every piece gets a stage, so you can see the whole night as one line.</p></li>
+    </ol>
+
+    <div class="game" id="game">
+      <div class="game-text">
+        <h3>Your turn. <i>Which stage is this?</i></h3>
+        <p>Look at the wave and pick one. This is the job SomniX is learning to do.</p>
+        <div class="choices" id="choices"></div>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <div class="game-foot"><button class="pill" type="button" id="nextWave" hidden>Next wave</button><span id="score"></span></div>
+      </div>
+      <canvas id="quiz" role="img" aria-label="A drawn brain wave to guess"></canvas>
+    </div>
+
     <div class="three">
-      <div><h4>Where it stands</h4><p>Early prototype. The accuracy figure can't be reproduced by others until I publish the model checkpoint. SomniX is not a registered company.</p></div>
-      <div><h4>Next</h4><p>Publish the checkpoint, benchmark against an existing sleep-scoring tool on unseen subjects, and ask sleep researchers if this solves a real problem. Dataset licences get checked before any commercial use.</p></div>
-      <div><h4>Looking for</h4><p>A research collaborator or mentor in sleep or EEG, a lab willing to try it, and grant or incubator support for compute and an EEG device.</p></div>
+      <div><h4>Where it is today</h4><p>It works as an early prototype. Other people can't repeat my accuracy number yet, because I still need to publish the trained model. SomniX is not a registered company.</p></div>
+      <div><h4>What I'll do next</h4><p>Publish the model, compare it with an existing sleep-scoring tool on people it has never seen, and ask sleep researchers if it solves a real problem. I'll check dataset licences before any commercial use.</p></div>
+      <div><h4>Who I'd love to meet</h4><p>Someone who knows sleep or EEG and can guide me or build with me, a lab willing to try it, and grant or incubator support for computing power and an EEG device.</p></div>
     </div>
 
     <article class="case flip" id="harness">
@@ -128,9 +153,9 @@
       <div class="case-text">
         <p class="label">Python, Hugging Face, December 2026</p>
         <h3>Chatbot QA Harness</h3>
-        <p>A support chatbot can invent answers or leak secrets. This free command-line tool runs 46 test cases and 32 attack techniques against one and reports what broke.</p>
-        <p>Prompt rules did not stop the small model leaking a discount code. Removing the code from the prompt did. The last run also uses a larger model, so its gain is not from the prompt alone.</p>
-        <p class="note">Built with AI assistance. My part: running the models, checking failures by hand, analysing results and testing prompt fixes.</p>
+        <p>Shop chatbots can make things up or give away secrets. My free tool asks one 46 questions, tries 32 tricks on it, and tells you what broke.</p>
+        <p>The best lesson: telling the small model to keep a discount code secret did not work. Taking the code out of its instructions did. The last run also uses a bigger model, so its gain is not from that fix alone.</p>
+        <p class="note">Built with AI assistance. My part: running the models, checking failures by hand, studying the results and testing the fixes.</p>
         <div class="actions"><a class="pill" href="https://github.com/CR7XT/chatbot-qa-harness" target="_blank" rel="noopener">View the code</a><a class="line" href="https://colab.research.google.com/github/CR7XT/chatbot-qa-harness/blob/main/notebooks/colab_quickstart.ipynb" target="_blank" rel="noopener">Open in Colab</a></div>
       </div>
     </article>
@@ -140,7 +165,7 @@
 <section class="band" id="results">
   <div class="wrap">
     <h2>Read the answers <i>yourself.</i></h2>
-    <p class="sub">Original questions from the Qwen 1.5B run, 5 December 2026: 31 of 46 passed. Open a row to see what the model said.</p>
+    <p class="sub">These are real answers from the chatbot I tested on 5 December 2026 (Qwen 1.5B). It passed 31 of 46. Tap a question to see what it said.</p>
     <div class="filters">
       <div class="seg" role="group" aria-label="Filter by result"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="fail" aria-pressed="false">Failed</button><button type="button" data-f="pass" aria-pressed="false">Passed</button></div>
       <label for="cat">Category</label><select id="cat"><option value="">Every category</option></select>
@@ -153,26 +178,32 @@
 
 <section class="band" id="journey">
   <div class="wrap">
-    <h2>The path <i>so far.</i></h2>
+    <h2>How I <i>got here.</i></h2>
     <ol class="path">
-      <li><span>2025 to now</span><div><h3>Founder, SomniX AI</h3><p>Building the model, data pipeline and demo app for sleep-stage classification.</p></div></li>
-      <li><span>Jul 2024 to May 2026</span><div><h3>AI Chatbot Engineer (Volunteer), Spiritual Data</h3><p>Remote. Evaluated the organisation's AI chatbot for accuracy, tone and guideline adherence, refined prompts to fix weak or wrong answers, retested each fix, and reported issues to the founder and technology team.</p></div></li>
-      <li><span>2021 to 2024</span><div><h3>Bachelor of Computer Applications</h3><p>Computer Science, Hemchandracharya North Gujarat University. Also holds the HackerRank Python (Basic) certificate.</p></div></li>
+      <li><span>2025 to now</span><div><h3>Founder, SomniX AI</h3><p>Building the model, the data pipeline and a demo app for reading sleep stages.</p></div></li>
+      <li><span>Jul 2024 to May 2026</span><div><h3>AI Chatbot Engineer (Volunteer), Spiritual Data</h3><p>Remote. I checked the organisation's AI chatbot for accuracy, tone and whether it followed the guidelines. When an answer was weak or wrong, I improved the prompt, tested again, and reported it to the founder and technology team.</p></div></li>
+      <li><span>2021 to 2024</span><div><h3>Bachelor of Computer Applications</h3><p>Computer Science, Hemchandracharya North Gujarat University. I also have the HackerRank Python (Basic) certificate.</p></div></li>
     </ol>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <h2>Have a role, a lab, or <i>a sleep dataset?</i></h2>
-    <p class="sub">Email me about AI/ML roles, research collaboration or support for SomniX AI.</p>
+    <h2>Let's talk. <i>I'd like to hear from you.</i></h2>
+    <p class="sub">Pick what fits and your email opens with the subject filled in.</p>
+    <div class="reasons">
+      <a href="mailto:pruthviraj8811@gmail.com?subject=A%20role%20for%20you">I have a job for you</a>
+      <a href="mailto:pruthviraj8811@gmail.com?subject=Sleep%20or%20EEG%20research">I work in sleep or EEG</a>
+      <a href="mailto:pruthviraj8811@gmail.com?subject=Supporting%20SomniX%20AI">I can support SomniX</a>
+      <a href="mailto:pruthviraj8811@gmail.com?subject=Hello%20Pruthviraj">Just saying hi</a>
+    </div>
     <a class="mail" href="mailto:pruthviraj8811@gmail.com">pruthviraj8811<wbr>@gmail.com</a>
-    <div class="actions"><button class="pill" type="button" id="copy">Copy email</button><a class="line" href="https://www.linkedin.com/in/pruthviraj-chaudhari7" target="_blank" rel="noopener">LinkedIn</a><a class="line" href="https://github.com/CR7XT" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="actions"><button class="pill" type="button" id="copy">Copy email</button><a class="line" href="Pruthviraj-Chaudhari-Resume.pdf" download>Download resume</a><a class="line" href="https://www.linkedin.com/in/pruthviraj-chaudhari7" target="_blank" rel="noopener">LinkedIn</a><a class="line" href="https://github.com/CR7XT" target="_blank" rel="noopener">GitHub</a></div>
   </div>
 </section>
 </main>
-<footer><span>Pruthviraj Chaudhari</span><span>Gandhinagar, India</span><a href="#top">Back to top</a></footer>
+<footer><span>Pruthviraj Chaudhari</span><span>Gandhinagar, India</span><button type="button" id="motion" aria-pressed="false">Pause animations</button><a href="#top">Back to top</a></footer>
 <script src="results.js"></script>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
