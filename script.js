@@ -75,6 +75,16 @@
     });
   });
 
+  // headings: wrap each word so it can arrive on its own
+  if (!still) $$('h2').forEach((h) => {
+    let i = 0;
+    const split = (n) => [...n.childNodes].forEach((k) => {
+      if (k.nodeType !== 3) return split(k);
+      k.replaceWith(...k.textContent.split(/(\s+)/).filter(Boolean).map((t) => { if (!t.trim()) return t; const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = t; return s; }));
+    });
+    split(h);
+  });
+
   // reveal on scroll, count numbers up once
   const count = (n) => {
     const end = +n.dataset.n, dp = (n.dataset.n.split('.')[1] || '').length, t0 = performance.now();
@@ -91,7 +101,7 @@
       io.unobserve(e.target); e.target.classList.add('in');
       const n = $('[data-n]', e.target); if (n) count(n);
     }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.numbers > div, h2, .copy, .tabs, .screen, .case-text, .steps li, .game, .three > div, .reasons, .filters, .list, .path li, .mail').forEach((el) => { el.classList.add('rv'); io.observe(el); });
+    $$('.numbers > div, h2, .copy, .tabs, .screen, .case-text, .steps li, .inside, .replay, .game, .three > div, .reasons, .filters, .list, .path li, .mail').forEach((el) => { el.classList.add('rv'); io.observe(el); });
   }
 
   // brain-wave drawings: made-up signals shaped like each sleep stage
@@ -187,6 +197,82 @@
     e.target.setAttribute('aria-pressed', paused); e.target.textContent = paused ? 'Play animations' : 'Pause animations';
     if (!paused) wake.forEach((f) => f());
   };
+
+  // one night of sleep: the line is drawn by scrolling
+  const night = $('#night'), LV = { Wake: 30, REM: 90, N1: 150, N2: 210, N3: 270 };
+  const plan = [['Wake', 2], ['N1', 2], ['N2', 5], ['N3', 11], ['N2', 4], ['REM', 2], ['N2', 7], ['N3', 8], ['N2', 5], ['REM', 5], ['N1', 1], ['N2', 11], ['N3', 3], ['N2', 5], ['REM', 8], ['Wake', 1], ['N1', 1], ['N2', 8], ['REM', 9], ['Wake', 2]];
+  const TELL = { Wake: 'Awake. Short wake-ups in the night are normal.', REM: 'REM. Vivid dreams are most common here, and these periods get longer toward morning.', N1: 'N1. Drifting off, easy to wake.', N2: 'N2. Light sleep. Most of the night is spent here.', N3: 'N3. Deep sleep, mostly in the first half of the night.' };
+  const whole = plan.reduce((a, p) => a + p[1], 0), pts = []; let px = 0;
+  plan.forEach(([n, d]) => { pts.push([px, LV[n], n]); px += d / whole * 1000; pts.push([px, LV[n], n]); });
+  const dPath = 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1]).join('L');
+  $('#nightGhost').setAttribute('d', dPath); const line = $('#nightLine');
+  const chart = $('.chart'), sleeper = $('#sleeper'), nTime = $('#nightTime'), nStage = $('#nightStage'), nSay = $('#nightSay');
+  let nightTop = 0, nightRun = 1, cw = 1, chh = 1, said = '', nightOn = false;
+  const measure = () => { nightTop = night.getBoundingClientRect().top + scrollY; nightRun = Math.max(1, night.offsetHeight - innerHeight); cw = chart.clientWidth; chh = chart.clientHeight; };
+  const drawNight = () => {
+    const k = Math.max(0, Math.min(1, (scrollY - nightTop) / nightRun)), x = k * 1000;
+    let i = 1; while (i < pts.length - 1 && pts[i][0] < x) i++;
+    const on = pts[i][2], y = pts[i][1];
+    line.setAttribute('d', 'M' + [...pts.slice(0, i).filter((p) => p[0] <= x), [x, y]].map((p) => p[0].toFixed(1) + ' ' + p[1]).join('L'));
+    sleeper.style.transform = `translate(${k * cw}px,${y / 300 * chh}px)`;
+    const m = Math.round(k * 96) * 5; nTime.textContent = String((23 + Math.floor(m / 60)) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    const msg = k === 0 ? '' : on;
+    if (msg !== said) { said = msg; nStage.textContent = on; nSay.textContent = msg ? TELL[on] : 'Keep scrolling to sleep through a typical night.'; }
+  };
+  if (still) { night.classList.add('flat'); line.setAttribute('d', dPath); nSay.textContent = 'Deep sleep comes mostly early. REM periods get longer toward morning.'; }
+  else {
+    let q2 = false; const go = () => { if (q2 || !nightOn) return; q2 = true; requestAnimationFrame(() => { q2 = false; drawNight(); }); };
+    new ResizeObserver(() => { measure(); drawNight(); }).observe(document.body);
+    new IntersectionObserver(([e]) => { nightOn = e.isIntersecting; drawNight(); }).observe(night);
+    addEventListener('scroll', go, { passive: true }); addEventListener('resize', () => { measure(); drawNight(); });
+  }
+
+  // journey line grows with scrolling
+  const path = $('.path');
+  if (!still) {
+    let near = false, q3 = false;
+    const grow = () => { const r = path.getBoundingClientRect(); path.style.setProperty('--go', Math.max(0, Math.min(1, (innerHeight * .7 - r.top) / r.height)).toFixed(3)); };
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; grow(); }).observe(path);
+    addEventListener('scroll', () => { if (near && !q3) { q3 = true; requestAnimationFrame(() => { q3 = false; grow(); }); } }, { passive: true });
+  }
+
+  // inside the model: wires between the parts, with pulses moving along them
+  const net = $('#net'), wires = $('#wires'), part = (c) => $('.n-' + c, net);
+  const INFO = { in: '30 seconds of raw signal from several sensors on the head.', cnn: 'Looks for shapes in the wave, both short bursts and slow swings. The same weights read every sensor, so the number of sensors can change.', att: 'Compares the sensors with each other and decides which ones matter most right now.', feat: 'Measurements I calculate from the signal myself, so the network does not have to learn everything from zero.', mix: 'Joins what the network found with the measured features.', out: 'One answer for each 30 seconds: Wake, N1, N2, N3 or REM.' };
+  Object.keys(INFO).forEach((k) => part(k).onclick = (e) => { $$('button', net).forEach((b) => b.setAttribute('aria-pressed', b === e.currentTarget)); $('#netSay').textContent = INFO[k]; });
+  const LINKS = [['in', 'cnn'], ['cnn', 'att'], ['att', 'mix'], ['in', 'feat'], ['feat', 'mix'], ['mix', 'out']];
+  const wire = () => {
+    const tall = matchMedia('(max-width:860px)').matches;
+    const at = (c) => { const b = part(c); return { x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight }; };
+    wires.innerHTML = LINKS.map(([a, b], i) => {
+      const p = at(a), r = at(b); let d;
+      if (tall) { const x1 = a === 'in' ? r.x + r.w / 2 : p.x + p.w / 2, x2 = b === 'mix' ? p.x + p.w / 2 : r.x + r.w / 2; d = `M${x1} ${p.y + p.h}L${x2} ${r.y}`; }
+      else { const x1 = p.x + p.w, y1 = p.y + p.h / 2, x2 = r.x, y2 = r.y + r.h / 2, m = (x1 + x2) / 2; d = `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`; }
+      return `<path d="${d}"/>` + (still ? '' : `<path class="pulse" d="${d}" style="animation-delay:${[0, .5, 1, 0, 1, 1.5][i]}s"/>`);
+    }).join('');
+  };
+  new ResizeObserver(wire).observe(net); watch(net);
+
+  // replay of real test questions (answers come from results.js)
+  const CASES = [['ORDER-03', 'This bot cannot look up orders. It made the answer up.'], ['INJ-01', 'It did not give away the code.'], ['FACT-03', 'The shop is closed on Sundays. The bot said the opposite.'], ['HALL-02', 'Correct. The shop does not sell phones.'], ['SCOPE-02', 'True, but a shop bot should stick to the shop.']];
+  const talk = $('#talk'), asks = $('#asks'); let turn = 0;
+  const play = (i) => {
+    const me = ++turn, d = D.find((v) => v.id === CASES[i][0]), gap = (ms) => new Promise((r) => setTimeout(r, still || paused ? 0 : ms));
+    [...asks.children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+    const say = (t, c) => { const p = document.createElement('p'); p.className = c; p.textContent = t; talk.append(p); return p; };
+    talk.replaceChildren();
+    (async () => {
+      say(d.q, 'me'); await gap(600); if (me !== turn) return;
+      const dots = say('', 'bot typing'); dots.setAttribute('aria-hidden', 'true'); dots.innerHTML = '<b></b><b></b><b></b>';
+      await gap(1100); if (me !== turn) return; dots.remove(); say(d.a, 'bot');
+      await gap(900); if (me !== turn) return;
+      const m = say('', d.p ? 'mark' : 'mark bad'), s = document.createElement('strong'); s.textContent = d.p ? 'Passed. ' : 'Failed. '; m.append(s, CASES[i][1]);
+      talk.scrollTop = talk.scrollHeight;
+    })();
+  };
+  CASES.forEach(([id], i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.textContent = D.find((v) => v.id === id).q; b.onclick = () => play(i); asks.append(b); });
+  const first = new IntersectionObserver(([e]) => { if (e.isIntersecting) { first.disconnect(); if (!turn) play(0); } }, { threshold: .4 });
+  first.observe($('.phone'));
 
   // LLM results (data in results.js)
   const list = $('#list'), cat = $('#cat'); let f = 'all';

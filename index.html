@@ -14,7 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pruthviraj Chaudhari","jobTitle":"AI/ML developer","url":"https://cr7xt.github.io/","image":"https://cr7xt.github.io/photo.jpg","address":{"@type":"PostalAddress","addressLocality":"Gandhinagar","addressRegion":"Gujarat","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/pruthviraj-chaudhari7","https://github.com/CR7XT"]}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -30,6 +31,7 @@
 </header>
 <nav class="menu" id="menu" aria-label="Main">
   <a href="#about">About</a>
+  <a href="#night">A night of sleep</a>
   <a href="#work">SomniX AI</a>
   <a href="#game">Guess the wave</a>
   <a href="#harness">Chatbot QA Harness</a>
@@ -99,6 +101,25 @@
   </div>
 </section>
 
+<section class="night" id="night">
+  <div class="night-pin">
+    <div class="wrap">
+      <div class="night-top">
+        <h2>One night, <i>five stages.</i></h2>
+        <div class="clock" aria-hidden="true"><b id="nightTime">23:00</b><span id="nightStage">Wake</span></div>
+      </div>
+      <p class="sub" id="nightSay">Keep scrolling to sleep through a typical night.</p>
+      <div class="chart">
+        <div class="levels" aria-hidden="true"><span>Wake</span><span>REM</span><span>N1</span><span>N2</span><span>N3</span></div>
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="Drawing of a typical night. Deep sleep comes mostly in the first half, and REM periods get longer toward morning."><path class="ghost" id="nightGhost"/><path class="drawn" id="nightLine" pathLength="1"/></svg>
+        <i class="sleeper" id="sleeper" aria-hidden="true"></i>
+      </div>
+      <div class="hours" aria-hidden="true"><span>11 pm</span><span>1 am</span><span>3 am</span><span>5 am</span><span>7 am</span></div>
+      <p class="note">A simplified drawing of a typical night, not a real recording. SomniX tries to draw this line from brain waves alone.</p>
+    </div>
+  </div>
+</section>
+
 <section class="band work" id="work">
   <div class="wrap">
     <h2>What I built, <i>and what broke.</i></h2>
@@ -124,6 +145,21 @@
       <li><svg viewBox="0 0 120 60" aria-hidden="true"><path pathLength="1" d="M14 12L60 20M14 12L60 44M14 32L60 20M14 32L60 44M14 52L60 20M14 52L60 44M60 20L106 32M60 44L106 32"/><g><circle cx="14" cy="12" r="5"/><circle cx="14" cy="32" r="5"/><circle cx="14" cy="52" r="5"/><circle cx="60" cy="20" r="5"/><circle cx="60" cy="44" r="5"/><circle cx="106" cy="32" r="5"/></g></svg><h4>Learn</h4><p>A neural network finds the patterns that belong to each stage.</p></li>
       <li><svg viewBox="0 0 120 60" aria-hidden="true"><path pathLength="1" d="M4 10h16v16h14v14h20v12h20V26h14v14h12V18h16"/></svg><h4>Label</h4><p>Every piece gets a stage, so you can see the whole night as one line.</p></li>
     </ol>
+
+    <div class="inside" id="inside">
+      <div class="inside-head"><h3>Inside <i>the model</i></h3><p>Follow the signal from start to finish. Tap any part to see what it does.</p></div>
+      <div class="net" id="net">
+        <svg aria-hidden="true" id="wires"></svg>
+        <button type="button" class="n-in" aria-pressed="true">Brain waves</button>
+        <button type="button" class="n-cnn" aria-pressed="false">Temporal CNN</button>
+        <button type="button" class="n-att" aria-pressed="false">Attention</button>
+        <button type="button" class="n-feat" aria-pressed="false">Signal features</button>
+        <button type="button" class="n-mix" aria-pressed="false">Fusion</button>
+        <button type="button" class="n-out" aria-pressed="false">Sleep stage</button>
+      </div>
+      <p class="net-say" id="netSay" aria-live="polite">30 seconds of raw signal from several sensors on the head.</p>
+      <dl class="facts"><div><dt>100</dt><dd>recordings in the training run</dd></div><div><dt>63,050</dt><dd>thirty-second pieces to learn from</dd></div><div><dt>0</dt><dd>people shared between training and testing</dd></div></dl>
+    </div>
 
     <div class="game" id="game">
       <div class="game-text">
@@ -153,12 +189,24 @@
       <div class="case-text">
         <p class="label">Python, Hugging Face, December 2026</p>
         <h3>Chatbot QA Harness</h3>
-        <p>Shop chatbots can make things up or give away secrets. My free tool asks one 46 questions, tries 32 tricks on it, and tells you what broke.</p>
+        <p>Shop chatbots can make things up or give away secrets. My free tool asks one 46 questions, tries 32 tricks on it, and tells you what broke. It can also test bots built on platforms like Dialogflow, Amazon Lex and Rasa.</p>
         <p>The best lesson: telling the small model to keep a discount code secret did not work. Taking the code out of its instructions did. The last run also uses a bigger model, so its gain is not from that fix alone.</p>
         <p class="note">Built with AI assistance. My part: running the models, checking failures by hand, studying the results and testing the fixes.</p>
         <div class="actions"><a class="pill" href="https://github.com/CR7XT/chatbot-qa-harness" target="_blank" rel="noopener">View the code</a><a class="line" href="https://colab.research.google.com/github/CR7XT/chatbot-qa-harness/blob/main/notebooks/colab_quickstart.ipynb" target="_blank" rel="noopener">Open in Colab</a></div>
       </div>
     </article>
+
+    <div class="replay" id="replay">
+      <div class="replay-text">
+        <h3>Watch a test <i>happen.</i></h3>
+        <p>These are real questions and real answers from my run on the 1.5B model. Pick one.</p>
+        <div class="asks" id="asks"></div>
+      </div>
+      <div class="phone">
+        <p class="phone-top"><span class="dot"></span>PixelPeak support bot <small>fictional shop</small></p>
+        <div class="talk" id="talk" aria-live="polite"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -204,6 +252,6 @@
 </main>
 <footer><span>Pruthviraj Chaudhari</span><span>Gandhinagar, India</span><button type="button" id="motion" aria-pressed="false">Pause animations</button><a href="#top">Back to top</a></footer>
 <script src="results.js"></script>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
