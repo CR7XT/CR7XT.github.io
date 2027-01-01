@@ -14,7 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari&text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Gujarati&text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AB%87%E0%AA%97%E0%AB%81%E0%AA%9C%E0%AA%B0%E0%AA%BE%E0%AA%A4%E0%AB%80&display=swap">
+<link rel="stylesheet" href="style.css?v=5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pruthviraj Chaudhari","jobTitle":"AI/ML developer","url":"https://cr7xt.github.io/","image":"https://cr7xt.github.io/photo.jpg","address":{"@type":"PostalAddress","addressLocality":"Gandhinagar","addressRegion":"Gujarat","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/pruthviraj-chaudhari7","https://github.com/CR7XT"]}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -36,7 +38,8 @@
   <a href="#game">Guess the wave</a>
   <a href="#harness">Chatbot QA Harness</a>
   <a href="#results">Test results</a>
-  <a href="#journey">Journey</a>
+  <a href="#skills">Skills and projects</a>
+  <a href="#journey">Journey and languages</a>
   <a href="#contact">Contact</a>
   <a href="Pruthviraj-Chaudhari-Resume.pdf" target="_blank" rel="noopener">Resume</a>
 </nav>
@@ -46,7 +49,7 @@
   <div class="hero-trace" id="heroTrace" aria-hidden="true"></div>
   <div class="hero-in">
     <div class="hero-text">
-      <p class="hello"><span class="wave-hand" aria-hidden="true">👋</span> Hi, I'm</p>
+      <p class="hello"><span class="wave-hand" aria-hidden="true">👋</span> <span class="greet" id="greet">Hi</span>, I'm</p>
       <h1 aria-label="Pruthviraj Chaudhari"><span>Pruthviraj</span> <i>Chaudhari</i></h1>
       <p class="lead">I'm an AI developer from Gandhinagar, India. I'm teaching computers to understand sleep by reading brain waves.</p>
       <div class="actions"><a class="pill" href="#work">See what I'm building</a><a class="line" href="Pruthviraj-Chaudhari-Resume.pdf" download>Download resume</a><a class="line" href="#contact">Say hello</a></div>
@@ -224,6 +227,15 @@
   </div>
 </section>
 
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>What I use, <i>and where I used it.</i></h2>
+    <div class="skills"><div><h3>Deep learning</h3><div class="skillset"><button type="button" aria-pressed="false" data-in="model">PyTorch</button><button type="button" aria-pressed="false" data-in="model">Neural networks</button><button type="button" aria-pressed="false" data-in="model">Temporal CNN</button><button type="button" aria-pressed="false" data-in="model">Attention</button><button type="button" aria-pressed="false" data-in="model">Model training</button><button type="button" aria-pressed="false" data-in="model">Model evaluation</button></div></div><div><h3>Language models</h3><div class="skillset"><button type="button" aria-pressed="false" data-in="harness">Hugging Face Transformers</button><button type="button" aria-pressed="false" data-in="harness">Prompt writing</button><button type="button" aria-pressed="false" data-in="harness attacks">Answer checking</button><button type="button" aria-pressed="false" data-in="harness attacks">Prompt injection tests</button></div></div><div><h3>Data and signals</h3><div class="skillset"><button type="button" aria-pressed="false" data-in="model pipe app harness attacks">Python</button><button type="button" aria-pressed="false" data-in="pipe">MNE for EEG</button><button type="button" aria-pressed="false" data-in="pipe">Signal cleaning</button><button type="button" aria-pressed="false" data-in="harness">pandas</button><button type="button" aria-pressed="false" data-in="">NumPy</button><button type="button" aria-pressed="false" data-in="">scikit-learn</button></div></div><div><h3>Apps and tools</h3><div class="skillset"><button type="button" aria-pressed="false" data-in="app">Gradio</button><button type="button" aria-pressed="false" data-in="app">Plotly</button><button type="button" aria-pressed="false" data-in="harness">Google Colab</button><button type="button" aria-pressed="false" data-in="">Jupyter</button><button type="button" aria-pressed="false" data-in="harness attacks site">Git and GitHub</button></div></div></div>
+    <p class="skill-say" id="skillSay" aria-live="polite">Tap a skill to light up the projects that use it.</p>
+    <div class="projs" id="projs"><article class="proj" data-id="model"><p class="label">SomniX AI</p><h3>Sleep-stage model</h3><p>A neural network that reads brain waves and picks one of five sleep stages.</p><div class="proj-foot"><span>Research prototype</span><a class="line" href="#inside">See inside</a></div></article><article class="proj" data-id="pipe"><p class="label">SomniX AI</p><h3>EEG data pipeline</h3><p>Loads 113 public recordings from two datasets, ISRUC-Sleep and Sleep-EDF, then cleans them and measures the signal.</p><div class="proj-foot"><span>Working prototype</span><a class="line" href="#night">See a night</a></div></article><article class="proj" data-id="app"><p class="label">SomniX AI</p><h3>Demo app</h3><p>A small app for exploring the recordings and what the model says about them.</p><div class="proj-foot"><span>Prototype</span><a class="line" href="mailto:pruthviraj8811@gmail.com?subject=SomniX%20demo">Ask for a demo</a></div></article><article class="proj" data-id="harness"><p class="label">Open source</p><h3>Chatbot QA Harness</h3><p>Asks a chatbot 46 questions, checks each answer and writes a report of what broke.</p><div class="proj-foot"><span>Free to use</span><a class="line" href="https://github.com/CR7XT/chatbot-qa-harness" target="_blank" rel="noopener">View the code</a></div></article><article class="proj" data-id="attacks"><p class="label">Open source</p><h3>Chatbot attack library</h3><p>32 tricks aimed at 5 goals, which makes 160 attack messages for testing bots you are allowed to test.</p><div class="proj-foot"><span>Free to use</span><a class="line" href="https://github.com/CR7XT/chatbot-qa-harness/blob/main/ATTACK_SOURCES.md" target="_blank" rel="noopener">Where they come from</a></div></article><article class="proj" data-id="site"><p class="label">Open source</p><h3>This website</h3><p>Designed and coded with an AI assistant. The waves, the night and the quiz run in plain JavaScript.</p><div class="proj-foot"><span>Live</span><a class="line" href="https://github.com/CR7XT/cr7xt.github.io" target="_blank" rel="noopener">View the code</a></div></article></div>
+  </div>
+</section>
+
 <section class="band" id="journey">
   <div class="wrap">
     <h2>How I <i>got here.</i></h2>
@@ -232,6 +244,12 @@
       <li><span>Jul 2024 to May 2026</span><div><h3>AI Chatbot Engineer (Volunteer), Spiritual Data</h3><p>Remote. I checked the organisation's AI chatbot for accuracy, tone and whether it followed the guidelines. When an answer was weak or wrong, I improved the prompt, tested again, and reported it to the founder and technology team.</p></div></li>
       <li><span>2021 to 2024</span><div><h3>Bachelor of Computer Applications</h3><p>Computer Science, Hemchandracharya North Gujarat University. I also have the HackerRank Python (Basic) certificate.</p></div></li>
     </ol>
+    <h2 class="h-lang">Three languages, <i>one hello.</i></h2>
+    <div class="langs">
+      <div><b lang="en">Hello</b><h3>English</h3><p>Professional. I use it for work, code and email.</p></div>
+      <div><b lang="gu">નમસ્તે</b><h3>Gujarati <span lang="gu">ગુજરાતી</span></h3><p>Happy to talk or write in it.</p></div>
+      <div><b lang="hi">नमस्ते</b><h3>Hindi <span lang="hi">हिन्दी</span></h3><p>Happy to talk or write in it.</p></div>
+    </div>
   </div>
 </section>
 
@@ -246,12 +264,19 @@
       <a href="mailto:pruthviraj8811@gmail.com?subject=Hello%20Pruthviraj">Just saying hi</a>
     </div>
     <a class="mail" href="mailto:pruthviraj8811@gmail.com">pruthviraj8811<wbr>@gmail.com</a>
-    <div class="actions"><button class="pill" type="button" id="copy">Copy email</button><a class="line" href="Pruthviraj-Chaudhari-Resume.pdf" download>Download resume</a><a class="line" href="https://www.linkedin.com/in/pruthviraj-chaudhari7" target="_blank" rel="noopener">LinkedIn</a><a class="line" href="https://github.com/CR7XT" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="actions"><button class="pill" type="button" id="copy">Copy email</button><a class="line" href="Pruthviraj-Chaudhari.vcf" download>Save my contact</a><a class="line" href="Pruthviraj-Chaudhari-Resume.pdf" download>Download resume</a><a class="line" href="https://www.linkedin.com/in/pruthviraj-chaudhari7" target="_blank" rel="noopener">LinkedIn</a><a class="line" href="https://github.com/CR7XT" target="_blank" rel="noopener">GitHub</a></div>
+    <dl class="reach">
+      <div><dt>My time now</dt><dd><b id="myTime">India time</b><span id="myGap">UTC+5:30</span></dd></div>
+      <div><dt>Where I am</dt><dd><b>Gandhinagar</b><span>Gujarat, India</span></dd></div>
+      <div><dt>Open to</dt><dd><b>AI/ML and Python roles</b><span>Remote, or in Gujarat</span></dd></div>
+      <div><dt>Best way to reach me</dt><dd><b>Email</b><span>or a message on LinkedIn</span></dd></div>
+      <div><dt>We can speak in</dt><dd><b>English</b><span>Gujarati or Hindi</span></dd></div>
+    </dl>
   </div>
 </section>
 </main>
 <footer><span>Pruthviraj Chaudhari</span><span>Gandhinagar, India</span><button type="button" id="motion" aria-pressed="false">Pause animations</button><a href="#top">Back to top</a></footer>
 <script src="results.js"></script>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

@@ -101,7 +101,7 @@
       io.unobserve(e.target); e.target.classList.add('in');
       const n = $('[data-n]', e.target); if (n) count(n);
     }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.numbers > div, h2, .copy, .tabs, .screen, .case-text, .steps li, .inside, .replay, .game, .three > div, .reasons, .filters, .list, .path li, .mail').forEach((el) => { el.classList.add('rv'); io.observe(el); });
+    $$('.numbers > div, h2, .copy, .tabs, .screen, .case-text, .steps li, .inside, .replay, .game, .three > div, .reasons, .skills > div, .proj, .langs > div, .reach, .filters, .list, .path li, .mail').forEach((el) => { el.classList.add('rv'); io.observe(el); });
   }
 
   // brain-wave drawings: made-up signals shaped like each sleep stage
@@ -273,6 +273,30 @@
   CASES.forEach(([id], i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.textContent = D.find((v) => v.id === id).q; b.onclick = () => play(i); asks.append(b); });
   const first = new IntersectionObserver(([e]) => { if (e.isIntersecting) { first.disconnect(); if (!turn) play(0); } }, { threshold: .4 });
   first.observe($('.phone'));
+
+  // skills light up the projects that use them
+  const projs = $('#projs'), skillSay = $('#skillSay'), skillBtns = $$('.skillset button');
+  skillBtns.forEach((b) => b.onclick = () => {
+    const on = b.getAttribute('aria-pressed') !== 'true', ids = b.dataset.in.split(' ').filter(Boolean);
+    skillBtns.forEach((x) => x.setAttribute('aria-pressed', on && x === b));
+    projs.classList.toggle('picked', on && ids.length > 0);
+    $$('.proj', projs).forEach((p) => p.classList.toggle('lit', on && ids.includes(p.dataset.id)));
+    skillSay.textContent = !on ? 'Tap a skill to light up the projects that use it.' : ids.length ? `${b.textContent}: used in ${ids.map((i) => $(`[data-id=${i}] h3`, projs).textContent).join(', ')}.` : `${b.textContent}: part of my everyday tools for working with data.`;
+  });
+
+  // the greeting changes language
+  const greet = $('#greet'), HI = [['Hi', 'en'], ['નમસ્તે', 'gu'], ['नमस्ते', 'hi']]; let g = 0;
+  if (!still) setInterval(() => {
+    if (paused || document.hidden || scrollY > innerHeight) return;
+    g = (g + 1) % 3; greet.textContent = HI[g][0]; greet.lang = HI[g][1];
+    greet.classList.remove('swap'); void greet.offsetWidth; greet.classList.add('swap');
+  }, 3200);
+
+  // my local time, and how far it is from the visitor's
+  const tick = () => { $('#myTime').textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date()); };
+  const ahead = (330 + new Date().getTimezoneOffset()) / 60;
+  $('#myGap').textContent = ahead === 0 ? 'Same time as you' : `${Math.abs(ahead)} ${Math.abs(ahead) === 1 ? 'hour' : 'hours'} ${ahead > 0 ? 'ahead of' : 'behind'} you`;
+  tick(); setInterval(tick, 10000);
 
   // LLM results (data in results.js)
   const list = $('#list'), cat = $('#cat'); let f = 'all';
