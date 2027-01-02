@@ -47,7 +47,10 @@ export function Experiments() {
     };
     const size = () => { w = plot.clientWidth; h = plot.clientHeight; };
     size();
-    gsap.timeline({ scrollTrigger: { trigger: '.night', start: 'top top', end: '+=170%', pin: true, scrub: true, anticipatePin: 1, onRefresh: (s) => { size(); at(s.progress); }, onUpdate: (s) => at(s.progress) } });
+    // the night plays by itself once you reach it; the page never stops scrolling
+    const night = { k: 0 };
+    at(0);
+    gsap.to(night, { k: 1, duration: 9, ease: 'none', onUpdate: () => at(night.k), scrollTrigger: { trigger: '.plot', start: 'top 75%', end: 'bottom top', toggleActions: 'play none none reset', onRefresh: () => { size(); at(night.k); } } });
     gsap.utils.toArray<HTMLElement>('.hello b').forEach((b, i) => gsap.fromTo(b, { xPercent: [-8, 10, -12][i] }, { xPercent: [6, -6, 8][i], ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: true } }));
   });
   return (
