@@ -18,7 +18,7 @@ export function Engineering() {
     : `${SKILLS[skill].t}: one of my everyday tools for working with data.`;
 
   useScene(ref, () => {
-    gsap.from('.map svg', { clipPath: 'inset(0 100% 0 0)', ease: 'none', scrollTrigger: { trigger: '.map', start: 'top 75%', end: 'bottom 75%', scrub: true } });
+    gsap.from('.map svg', { clipPath: 'inset(0 100% 0 0)', duration: 1, ease: 'power2.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: '.map', start: 'top 72%', once: true } });
     gsap.from('.map button', { autoAlpha: 0, y: 14, duration: 0.5, ease: 'power3.out', stagger: 0.05, scrollTrigger: { trigger: '.map', start: 'top 72%', once: true } });
     const io = new IntersectionObserver(([e]) => ref.current?.classList.toggle('asleep', !e.isIntersecting));
     io.observe(ref.current!);
@@ -26,9 +26,10 @@ export function Engineering() {
   });
   return (
     <section className="scene engine" id="engine" ref={ref}>
-      <p className="mark">Scene 5</p>
+      <p className="mark">Scene 6</p>
       <Punch label="Looks asleep. Working hard underneath." lines={[{ t: 'Looks asleep.' }, { t: 'Working hard', in: 'push' }, { t: <em>underneath.</em>, in: 'nudge' }]} />
       <p className="soft lead">Two systems I built. Tap any part to see what it does, or pick a skill to see where I use it.</p>
+      <div className="panel">
       <div className={`map ${skill !== null ? 'by-skill' : ''}`}>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           {WIRES.map(([a, b], i) => <g key={a + b}><path className="wire" d={curve(a, b)} /><path className="pulse" d={curve(a, b)} style={{ animationDelay: `${(i % 7) * 0.45}s` }} /></g>)}
@@ -43,6 +44,7 @@ export function Engineering() {
       <p className="say" aria-live="polite">{say}</p>
       <div className="belt" role="group" aria-label="Skills">
         {SKILLS.map((s, i) => <button key={s.t} type="button" aria-pressed={skill === i} onClick={() => setSkill(skill === i ? null : i)}>{s.t}</button>)}
+      </div>
       </div>
     </section>
   );

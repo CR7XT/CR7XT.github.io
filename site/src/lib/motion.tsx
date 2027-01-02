@@ -36,7 +36,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   // smooth wheel scrolling, driven by the same clock as GSAP
   useEffect(() => {
     if (still !== false) return;
-    const l = new Lenis({ lerp: 0.14, anchors: true });
+    const l = new Lenis({ lerp: 0.24, anchors: true });
     lenis.current = l;
     const tick = (t: number) => l.raf(t * 1000);
     l.on('scroll', ScrollTrigger.update);

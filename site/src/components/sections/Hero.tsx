@@ -73,9 +73,10 @@ export function Hero() {
       </h1>
       <div className="hero-foot" data-in>
         <p>I&rsquo;m an AI developer from Gandhinagar, India, and the founder of SomniX AI. I teach computers to understand sleep.</p>
-        <Magnetic><a className="btn" href="#work">See my work</a></Magnetic>
+        <Magnetic><a className="btn" href="#demos">Try the demos</a></Magnetic>
+        <a className="under" href="#work">See my work</a>
         <p className="open">Open to AI/ML and Python roles</p>
-        <a className="down" href="#about"><ArrowDown size={18} aria-hidden="true" />Scene 1 of 7. Scroll into the night</a>
+        <a className="down" href="#about"><ArrowDown size={18} aria-hidden="true" />Scroll into the night</a>
       </div>
     </section>
   );

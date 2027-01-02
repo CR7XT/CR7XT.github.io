@@ -23,6 +23,7 @@ export type Project = {
   next: string;
   links: { label: string; href: string }[];
   seo: string;
+  words: string[];
 };
 
 const REPO = 'https://github.com/CR7XT/chatbot-qa-harness';
@@ -30,6 +31,7 @@ const REPO = 'https://github.com/CR7XT/chatbot-qa-harness';
 export const PROJECTS: Project[] = [
   {
     slug: 'somnix-ai',
+    words: ['EEG', 'Sleep stage', 'N1, N2, N3', 'REM', 'Neural network', 'Accuracy', 'Kappa'],
     name: 'SomniX AI',
     poster: ['SomniX', 'AI'],
     category: 'Neural network for sleep EEG',
@@ -76,6 +78,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'eeg-pipeline',
+    words: ['EEG', 'Sleep stage', 'Neural network'],
     name: 'EEG pipeline and demo app',
     poster: ['113', 'nights'],
     category: 'Data pipeline and app',
@@ -118,6 +121,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'chatbot-qa-harness',
+    words: ['Chatbot', 'Prompt injection', 'Open source'],
     name: 'Chatbot QA Harness',
     poster: ['46', 'questions'],
     category: 'Open source testing tool',
@@ -166,6 +170,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'attack-library',
+    words: ['Prompt injection', 'Chatbot', 'Open source'],
     name: 'Chatbot attack library',
     poster: ['160 ways', 'to fool a bot'],
     category: 'Open source safety tests',

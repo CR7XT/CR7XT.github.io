@@ -8,7 +8,7 @@ import { EXPERIENCE } from '@/data/experience';
 export function Introduction() {
   const ref = useRef<HTMLElement>(null);
   useScene(ref, () => {
-    gsap.fromTo('.room', { clipPath: 'inset(18% 30% 22% 30%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: '.room', start: 'top 92%', end: 'top 25%', scrub: true } });
+    gsap.fromTo('.room', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'expo.out', clearProps: 'clipPath', scrollTrigger: { trigger: '.room', start: 'top 80%', once: true } });
     gsap.fromTo('.room img', { yPercent: -7, scale: 1.16 }, { yPercent: 7, scale: 1.16, ease: 'none', scrollTrigger: { trigger: '.room', start: 'top bottom', end: 'bottom top', scrub: true } });
     const words = new SplitText('.lit', { type: 'words', aria: 'none' }).words;
     gsap.fromTo(words, { opacity: 0.18 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: '.lit', start: 'top 82%', end: 'bottom 52%', scrub: true } });
@@ -24,7 +24,7 @@ export function Introduction() {
           <img src="/img/portrait-1480.webp" srcSet="/img/portrait-760.webp 760w, /img/portrait-1480.webp 1480w" sizes="(max-width: 820px) 92vw, 42vw" width={1480} height={1800} loading="lazy" alt="Pruthviraj Chaudhari in an office, looking at the camera" />
         </figure>
         <div className="words">
-          <p className="scrawl s1">          <svg className="arrow" viewBox="0 0 90 50" aria-hidden="true"><path pathLength={1} d="M86 8C60 44 30 42 8 26" /><path pathLength={1} d="M22 20L7 26l9 14" /></svg>
+          <p className="scrawl s1"><svg className="arrow" viewBox="0 0 90 50" aria-hidden="true"><path pathLength={1} d="M86 8C60 44 30 42 8 26" /><path pathLength={1} d="M22 20L7 26l9 14" /></svg>
             that&rsquo;s me
         </p>
           <p className="lit">Most of my time goes into SomniX AI, my project that works out which stage of sleep you are in from your brain waves. I also test chatbots: what they get wrong, what they leak, and which fixes really work.</p>

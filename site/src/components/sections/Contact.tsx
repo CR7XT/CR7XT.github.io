@@ -11,7 +11,7 @@ import { CARD, EMAIL, GITHUB, LINKEDIN, mailto, RESUME } from '@/lib/site';
 const sign = wavePath(WAVES[2], 1200, 50, 62, 110, 3);
 
 export function Contact() {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const [time, setTime] = useState('India time'), [gap, setGap] = useState('UTC+5:30');
   const [copied, setCopied] = useState('Copy email');
   const copy = async () => {
@@ -27,15 +27,17 @@ export function Contact() {
     return () => clearInterval(id);
   }, []);
   useScene(ref, () => {
-    // sunrise: the disc from the opening scene grows until it is the whole sky
-    gsap.fromTo('.sky', { clipPath: 'circle(9vmin at 50% 62vh)' }, { clipPath: 'circle(150vmax at 50% 62vh)', ease: 'power1.in', scrollTrigger: { trigger: ref.current, start: 'top 80%', end: 'top 5%', scrub: true } });
+    // sunrise: the disc from the opening scene comes up over the horizon
+    gsap.fromTo('.horizon i', { yPercent: 52 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.horizon', start: 'top bottom', end: 'bottom 55%', scrub: true } });
     gsap.from('.signature path', { strokeDashoffset: 1, duration: 2.4, ease: 'power1.inOut', scrollTrigger: { trigger: '.signature', start: 'top 92%', once: true } });
   });
   return (
-    <section className="contact" id="contact" ref={ref}>
+    <div ref={ref}>
+    <div className="horizon" aria-hidden="true"><i /></div>
+    <section className="contact" id="contact">
       <div className="sky">
         <div className="sky-in">
-          <p className="mark">Scene 7</p>
+          <p className="mark">Scene 8</p>
           <Punch label="Good morning. Let's build something." lines={[{ t: 'Good morning.' }, { t: <>Let&rsquo;s build</>, in: 'push' }, { t: 'something.', in: 'nudge' }]} />
           <div className="reach">
             <div className="ways">
@@ -65,5 +67,6 @@ export function Contact() {
         </div>
       </div>
     </section>
+    </div>
   );
 }

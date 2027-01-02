@@ -15,24 +15,18 @@ export function SelectedWork() {
       const reel = ref.current!.querySelector<HTMLElement>('.reel')!, view = ref.current!.querySelector<HTMLElement>('.view')!;
       view.classList.add('pinned');
       const room = () => reel.scrollWidth - innerWidth;
-      const slide = gsap.to(reel, { x: () => -room(), ease: 'none', scrollTrigger: { trigger: view, start: 'top top', end: () => '+=' + room(), pin: true, scrub: true, invalidateOnRefresh: true, anticipatePin: 1 } });
-      gsap.utils.toArray<HTMLElement>('.poster').forEach((p, i) => {
-        gsap.fromTo(p.querySelector('.ptitle'), { xPercent: i === 3 ? 5 : 16 }, { xPercent: i === 3 ? -4 : -12, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: slide, start: 'left right', end: 'right left', scrub: true } });
-        gsap.fromTo(p.querySelector('.art'), { clipPath: 'inset(0 0 0 45%)' }, { clipPath: 'inset(0 0 0 0%)', ease: 'none', scrollTrigger: { trigger: p, containerAnimation: slide, start: 'left right', end: 'left 35%', scrub: true } });
-      });
+      const SPEED = 0.6; // scroll needed for each pixel of sideways travel
+      const slide = gsap.to(reel, { x: () => -room(), ease: 'none', scrollTrigger: { trigger: view, start: 'top top', end: () => '+=' + room() * SPEED, pin: true, scrub: true, invalidateOnRefresh: true, anticipatePin: 1 } });
       // keyboard: bring a focused poster into view
       const focus = (e: FocusEvent) => {
         const p = (e.target as HTMLElement).closest<HTMLElement>('.poster');
         view.scrollLeft = 0; reel.scrollLeft = 0;
         if (!p || !(e.target as HTMLElement).matches(':focus-visible')) return;
         const st = slide.scrollTrigger!;
-        scrollTo(0, st.start + Math.min(room(), p.offsetLeft));
+        scrollTo(0, st.start + Math.min(room(), p.offsetLeft) * SPEED);
       };
       view.addEventListener('focusin', focus);
       return () => { view.removeEventListener('focusin', focus); view.classList.remove('pinned'); };
-    });
-    mm.add('(max-width: 999.9px), (max-height: 619.9px)', () => {
-      gsap.utils.toArray<HTMLElement>('.poster .art').forEach((a) => gsap.fromTo(a, { clipPath: 'inset(0 0 60% 0)' }, { clipPath: 'inset(0 0 0% 0)', ease: 'none', scrollTrigger: { trigger: a, start: 'top 95%', end: 'top 45%', scrub: true } }));
     });
     ScrollTrigger.sort();
     return () => mm.revert();

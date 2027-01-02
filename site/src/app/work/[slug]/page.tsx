@@ -4,6 +4,7 @@ import { PROJECTS } from '@/data/projects';
 import { Cover } from '@/components/work/Cover';
 import { Gallery } from '@/components/work/Gallery';
 import { TLink } from '@/components/animations/TLink';
+import { Words } from '@/components/work/Words';
 import { Footer } from '@/components/layout/Footer';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -34,6 +35,7 @@ export default async function Story({ params }: Props) {
           <section className="chapter"><h2>How I built it</h2><div className="body"><ul className="bullets">{p.implementation.map((t) => <li key={t}>{t}</li>)}</ul></div></section>
           <section className="proof"><h2>{p.resultsTitle}</h2><div className="figures">{p.results.map((r) => <div key={r.label}><b>{r.value}</b><span>{r.label}</span></div>)}</div><p>{p.resultsNote}</p></section>
           <section className="gallery"><Gallery slug={p.slug} /></section>
+          <section className="wordbox"><Words only={p.words} title="Words on this page" /></section>
           <section className="chapter after !pb-0"><h2>What comes next</h2><div className="body"><p>{p.next}</p>{p.links.map((l) => <a key={l.href} className="btn" href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a>)}</div></section>
         </div>
         <nav className="turn mt-28" aria-label="More projects">

@@ -7,8 +7,8 @@ import { clockAt, NIGHT_PATH } from '@/lib/sleep';
 import { RESUME } from '@/lib/site';
 import { TLink } from '@/components/animations/TLink';
 
-const LINKS = [['about', 'About'], ['work', 'Work'], ['experiments', 'Experiments'], ['contact', 'Contact']] as const;
-const SCENES = [['top', 'Opening'], ['about', 'The person'], ['mindset', 'The mindset'], ['work', 'Selected work'], ['engine', 'The engine room'], ['experiments', 'Experiments'], ['contact', 'Morning']] as const;
+const LINKS = [['about', 'About'], ['work', 'Work'], ['demos', 'Demos'], ['experiments', 'Experiments'], ['contact', 'Contact']] as const;
+const SCENES = [['top', 'Opening'], ['about', 'The person'], ['mindset', 'The mindset'], ['work', 'Selected work'], ['demos', 'Demos to try'], ['engine', 'The engine room'], ['experiments', 'Experiments'], ['contact', 'Morning']] as const;
 
 export function Navbar() {
   const path = usePathname(), home = path === '/';
@@ -68,7 +68,7 @@ export function Navbar() {
         <nav aria-label="Menu">{items.map((it, i) => <span key={i}>{it}</span>)}<span><a href={RESUME} target="_blank" rel="noopener">Resume</a></span></nav>
       </div>
       {home && (
-        <nav className={`rail ${dawn ? 'dawn' : ''}`} aria-label="Scenes">
+        <nav className={`rail ${dawn ? 'dawn' : ''} ${now === 'work' ? 'away' : ''}`} aria-label="Scenes">
           {SCENES.map(([id, t]) => <a key={id} href={`#${id}`} aria-current={now === id ? 'true' : undefined}><span>{t}</span></a>)}
         </nav>
       )}
