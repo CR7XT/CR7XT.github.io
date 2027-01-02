@@ -1,0 +1,40 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/1j17jw5_lww-_.js"
+3:"/_next/static/chunks/19n6lo0hysr0x.js"
+4:I[33485,["$2","$3"],"MotionProvider"]
+5:I[3265,["$2","$3"],"Navbar"]
+6:I[39756,["$2","$3"],"default"]
+7:I[37457,["$2","$3"],"default"]
+8:"/_next/static/chunks/0faj9pav4ohra.js"
+9:I[39348,["$2","$3","$8"],"TLink"]
+a:I[58234,["$2","$3","$8"],"Footer"]
+b:I[74073,["$2","$3"],"Cursor"]
+12:I[97367,["$2","$3"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$2","$3"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$2","$3"],"$18"]
+:HL["/_next/static/chunks/13i6ye8dxkfbx.css","style"]
+d:X
+10:X
+10:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","main",null,{"id":"main","className":"lost","children":[["$","h1",null,{"className":"punch","aria-label":"This page is still asleep.","children":[["$","span",null,{"className":"pl","children":"This page is"}],["$","span",null,{"className":"pl","children":"still asleep."}]]}],["$","p",null,{"children":"There is nothing at this address. The link may be old."}],["$","$L9",null,{"className":"btn","href":"/","children":"Go to the start"}]]}],["$","$La",null,{}]],[["$","script","script-0",{"src":"/_next/static/chunks/0faj9pav4ohra.js","async":true}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$d"}}]]
+e:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@f","v":"$10","s":"$d"},"c":"$Q11"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/13i6ye8dxkfbx.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1j17jw5_lww-_.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/19n6lo0hysr0x.js","async":true}]],["$","html",null,{"lang":"en","className":"d9anKq_variable wFm14G_variable _5h9o-G_variable _1NnzSq_variable Qn3dIa_variable _0p91W_variable","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){var d=document.documentElement,m;try{m=localStorage.getItem('motion')}catch(e){}var s=m?m==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;d.classList.add('js');if(s){d.classList.add('still')}else{var f=1;try{f=!sessionStorage.getItem('seen');sessionStorage.setItem('seen','1')}catch(e){}if(f&&location.pathname==='/'&&!location.hash)d.classList.add('intro-on')}})()"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Pruthviraj Chaudhari\",\"jobTitle\":\"AI/ML developer\",\"url\":\"https://cr7xt.github.io\",\"image\":\"https://cr7xt.github.io/img/portrait-1480.webp\",\"knowsLanguage\":[\"en\",\"gu\",\"hi\"],\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Gandhinagar\",\"addressRegion\":\"Gujarat\",\"addressCountry\":\"IN\"},\"sameAs\":[\"https://www.linkedin.com/in/pruthviraj-chaudhari7\",\"https://github.com/CR7XT\"]}"}}]]}],["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","$L4",null,{"children":[["$","$L5",null,{}],["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[[["$","main",null,{"id":"main","className":"lost","children":[["$","h1",null,{"className":"punch","aria-label":"This page is still asleep.","children":[["$","span",null,{"className":"pl","children":"This page is"}],["$","span",null,{"className":"pl","children":"still asleep."}]]}],["$","p",null,{"children":"There is nothing at this address. The link may be old."}],["$","$L9",null,{"className":"btn","href":"/","children":"Go to the start"}]]}],["$","$La",null,{}]],[]]}],["$","$Lb",null,{}]]}],["$","div",null,{"className":"grain","aria-hidden":"true"}]]}]]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#101010"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Pruthviraj Chaudhari, AI/ML developer and founder of SomniX AI"}],["$","meta","1",{"name":"description","content":"I build neural networks that read brain waves, and I test chatbots before customers do. AI/ML developer from Gandhinagar, India."}],["$","link","2",{"rel":"canonical","href":"https://cr7xt.github.io/"}],["$","meta","3",{"property":"og:title","content":"Pruthviraj Chaudhari, AI/ML developer and founder of SomniX AI"}],["$","meta","4",{"property":"og:description","content":"I build neural networks that read brain waves, and I test chatbots before customers do. AI/ML developer from Gandhinagar, India."}],["$","meta","5",{"property":"og:url","content":"https://cr7xt.github.io/"}],["$","meta","6",{"property":"og:site_name","content":"Pruthviraj Chaudhari"}],["$","meta","7",{"property":"og:image","content":"https://cr7xt.github.io/img/og.png"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"Pruthviraj Chaudhari. The brain talks all night. I build AI that listens."}],["$","meta","11",{"property":"og:type","content":"website"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"Pruthviraj Chaudhari, AI/ML developer and founder of SomniX AI"}],["$","meta","14",{"name":"twitter:description","content":"I build neural networks that read brain waves, and I test chatbots before customers do. AI/ML developer from Gandhinagar, India."}],"$L1a","$L1b","$L1c","$L1d","$L1e","$L1f"]}]}],null]}],"$L20"]}],"p":"$@21","v":null,"s":"$d"}},"u":"$@22","b":"uWHzwPOBpm9NVWLIee4f7"}
+23:I[27201,["$2","$3"],"IconMark"]
+14:null
+1a:["$","meta","15",{"name":"twitter:image","content":"https://cr7xt.github.io/img/og.png"}]
+1b:["$","meta","16",{"name":"twitter:image:alt","content":"Pruthviraj Chaudhari. The brain talks all night. I build AI that listens."}]
+1c:["$","meta","17",{"name":"twitter:image:width","content":"1200"}]
+1d:["$","meta","18",{"name":"twitter:image:height","content":"630"}]
+1e:["$","link","19",{"rel":"icon","href":"/icon.svg?icon.06a93wujinbxo.svg","sizes":"any","type":"image/svg+xml"}]
+1f:["$","$L23","20",{}]
+20:["$","meta",null,{"name":"next-size-adjust","content":""}]
+d:300
+22:true
+d:C
+f:"$undefined"
+c:"$undefined"
+21:"$undefined"
+15:"$undefined"
